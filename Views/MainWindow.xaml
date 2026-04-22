@@ -6,15 +6,19 @@
         Width="1000">
 
     <Grid Margin="10">
-
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Выбрать папку"
+                    Width="140"
+                    Margin="0,0,10,0"
+                    Command="{Binding SelectFolderCommand}"/>
+
             <Button Content="Начать сканирование"
-                    Width="180"
+                    Width="160"
                     Margin="0,0,10,0"
                     Command="{Binding StartScanCommand}"/>
 
@@ -41,15 +45,15 @@
                          DisplayMemberPath="HandID"/>
             </GroupBox>
 
-            <GroupBox Header="Информация о раздаче" Grid.Column="2" Margin="5">
+            <GroupBox Header="Детали" Grid.Column="2" Margin="5">
                 <StackPanel Margin="10">
-                    <TextBlock Text="Игроки:" FontWeight="Bold"/>
-                    <TextBlock Text="{Binding SelectedPlayers}"/>
+                    <TextBlock Text="Игроки:" FontWeight="Bold" Width="351"/>
+                    <TextBlock Text="{Binding PlayersText}"/>
 
-                    <TextBlock Text="Победители:" FontWeight="Bold" Margin="0,10,0,0"/>
-                    <TextBlock Text="{Binding SelectedWinners}"/>
+                    <TextBlock Text="Победители:" FontWeight="Bold" Margin="10,0,0,0"/>
+                    <TextBlock Text="{Binding WinnersText}"/>
 
-                    <TextBlock Text="Сумма выигрыша:" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <TextBlock Text="Выигрыш:" FontWeight="Bold" Margin="10,0,0,0"/>
                     <TextBlock Text="{Binding SelectedHand.WinAmount}"/>
                 </StackPanel>
             </GroupBox>
