@@ -1,4 +1,4 @@
-﻿using System.Text;
+﻿using PokerLogViewer.ViewModels;
 using System.Windows;
 namespace PokerLogViewer.Views
 {
@@ -7,6 +7,7 @@ namespace PokerLogViewer.Views
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = new MainViewModel();
         }
     }
 }

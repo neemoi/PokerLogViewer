@@ -1,12 +1,58 @@
 ﻿<Window x:Class="PokerLogViewer.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:PokerLogViewer"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Просмотрщик покерных логов"
+        Height="600"
+        Width="1000">
 
+    <Grid Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Начать сканирование"
+                    Width="180"
+                    Margin="0,0,10,0"
+                    Command="{Binding StartScanCommand}"/>
+
+            <TextBlock Text="{Binding Status}"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="Столы" Margin="5">
+                <ListBox ItemsSource="{Binding Tables}"
+                         SelectedItem="{Binding SelectedTable}"/>
+            </GroupBox>
+
+            <GroupBox Header="Раздачи" Grid.Column="1" Margin="5">
+                <ListBox ItemsSource="{Binding HandsFiltered}"
+                         SelectedItem="{Binding SelectedHand}"
+                         DisplayMemberPath="HandID"/>
+            </GroupBox>
+
+            <GroupBox Header="Информация о раздаче" Grid.Column="2" Margin="5">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Игроки:" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding SelectedPlayers}"/>
+
+                    <TextBlock Text="Победители:" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <TextBlock Text="{Binding SelectedWinners}"/>
+
+                    <TextBlock Text="Сумма выигрыша:" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <TextBlock Text="{Binding SelectedHand.WinAmount}"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
     </Grid>
 </Window>
